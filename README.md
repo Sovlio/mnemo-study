@@ -1,0 +1,40 @@
+# Mnémo Study: turn your courses into flashcards, quizzes and a study plan
+
+**A Windows app that builds summaries, flashcards, exercises and a spaced repetition schedule from your own PDFs, slides, Word files and photos.**
+
+[**Download for Windows**](https://github.com/Svl550/mnemo-study/releases/latest/download/Mnemo-Study-Setup.exe) (14-day trial, no account, no card) · [Buy a licence, $19 once](https://svl.gumroad.com/l/mnemo-study) · [Website](https://svl550.github.io/mnemo-study/)
+
+![Mnémo home page](images/mnemo-1.png)
+
+## What it does
+
+- **Import courses** as PDF, PowerPoint, Word or photo. Scans are read on your computer (English text).
+- **Summaries and flashcards** written from your course, then proofread by a second AI.
+- **Exercises**: multiple choice, true or false, fill in the blank, matching, short answers and practical cases.
+- **Spaced repetition** with the FSRS algorithm.
+- **Automatic planner**: reviews on days 1, 3, 7, 14 and 30, up to your exams.
+- **Mock exams** and a list of your mistakes to redo.
+- **PDF annotation**, revision games and a companion to raise.
+
+![Automatic planner](images/mnemo-2.png)
+![Course summary](images/mnemo-3.png)
+![Exercises](images/mnemo-4.png)
+![Progress](images/mnemo-5.png)
+
+## Questions
+
+**Is it a subscription?** No. After the 14-day trial, a $19 licence unlocks version 1 with no time limit. Without a licence you can still read your courses, review your cards and export your data.
+
+**How does the AI work?** With your own free OpenRouter, Google or Groq key. Those services set their limits and may change them. You can also use Ollama on your computer, or write your cards by hand.
+
+**Where do my courses go?** They stay on your computer. When you use online AI, the course text is sent to the service you chose.
+
+**Can the AI be wrong?** Yes, even with the double check. Keep your course as the reference.
+
+**Why does Windows show a warning?** The app is not signed. Click “More info”, then “Run anyway”. You can compare the file with `SHA256.txt`.
+
+**Mac, iPhone, Android?** Not for now.
+
+---
+
+The app's source code is not public: this repository is for downloads and [bug reports](https://github.com/Svl550/mnemo-study/issues). See [LICENCE.txt](LICENCE.txt). French medical students: see [Mnémo Révisions](https://svl550.github.io/mnemo/).
