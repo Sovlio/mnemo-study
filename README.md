@@ -2,7 +2,7 @@
 
 **A Windows app that builds summaries, flashcards, exercises and a spaced repetition schedule from your own PDFs, slides, Word files and photos.**
 
-[**Download for Windows**](https://github.com/Svl550/mnemo-study/releases/latest/download/Mnemo-Study-Setup.exe) (14-day trial, no account, no card) · [Buy a licence, $19 once](https://svl.gumroad.com/l/mnemo-study) · [Website](https://svl550.github.io/mnemo-study/)
+[**Download for Windows**](https://github.com/Svl550/mnemo-study/releases/latest/download/Mnemo-Study-Setup.exe) (7-day trial, no account, no card) · [Buy a licence, $29 once](https://svl.gumroad.com/l/mnemo-study) · [Website](https://svl550.github.io/mnemo-study/)
 
 ![Mnémo home page](images/mnemo-1.png)
 
@@ -23,7 +23,7 @@
 
 ## Questions
 
-**Is it a subscription?** No. After the 14-day trial, a $19 licence unlocks version 1 with no time limit. Without a licence you can still read your courses, review your cards and export your data.
+**How much does it cost?** After the 7-day trial, a $29 licence, paid once, unlocks version 1 with no time limit. Without a licence you can still read your courses, review your cards and export your data.
 
 **How does the AI work?** With your own free OpenRouter, Google or Groq key. Those services set their limits and may change them. You can also use Ollama on your computer, or write your cards by hand.
 
