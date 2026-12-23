@@ -1,0 +1,43 @@
+name: Publish the installer
+
+on:
+  push:
+    branches: [main]
+    paths: ["installer/mnemo-app.zip"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the app
+        run: |
+          mkdir app && cd app
+          7z x ../installer/mnemo-app.zip > /dev/null
+          npm install --no-audit --no-fund
+          mkdir -p public/ocr
+          gunzip -c node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz > public/ocr/eng.traineddata
+      - name: Build the installer
+        run: cd app && npx electron-builder --win nsis --publish never
+      - name: Check that the app starts
+        shell: pwsh
+        run: |
+          $p = Start-Process "app/release/win-unpacked/Mnemo Study.exe" "--remote-debugging-port=9377" -PassThru
+          Start-Sleep 12
+          $page = (Invoke-RestMethod http://127.0.0.1:9377/json) | Where-Object type -eq page
+          if ($page.title -notlike "Mn*mo") { throw "The app does not start" }
+          Stop-Process -Id $p.Id
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="v$(node -p "require('./app/package.json').version")"
+          cd app/release && sha256sum Mnemo-Study-Setup.exe > SHA256.txt && cd ../..
+          gh release create "$version" app/release/Mnemo-Study-Setup.exe app/release/SHA256.txt --title "Mnémo Study $version" --notes-file installer/NOTES.md
