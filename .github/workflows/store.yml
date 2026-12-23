@@ -1,0 +1,66 @@
+name: Microsoft Store package
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/store.yml"]
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: "Package/Identity/Name from Partner Center"
+        required: true
+      publisher:
+        description: "Package/Identity/Publisher (starts with CN=)"
+        required: true
+      publisher_name:
+        description: "Package/Properties/PublisherDisplayName"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  NAME: ${{ inputs.identity_name || 'Hesfj.MnemoStudy' }}
+  PUBLISHER: ${{ inputs.publisher || 'CN=00000000-0000-0000-0000-000000000000' }}
+  PUBLISHER_NAME: ${{ inputs.publisher_name || 'Hesfj' }}
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the app
+        shell: bash
+        run: |
+          mkdir app && cd app
+          7z x ../installer/mnemo-app.zip > /dev/null
+          npm install --no-audit --no-fund
+          mkdir -p public/ocr
+          gunzip -c node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz > public/ocr/eng.traineddata
+          node -e "const f=require('fs'),p=JSON.parse(f.readFileSync('package.json'));Object.assign(p.build.appx,{identityName:process.env.NAME,publisher:process.env.PUBLISHER,publisherDisplayName:process.env.PUBLISHER_NAME});f.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          npx electron-builder --win appx --x64 --publish never
+      - name: Install a test-signed copy and start it
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item app/release/Mnemo-Study-Store.appx test.appx
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $env:PUBLISHER -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          Export-Certificate $cert -FilePath test.cer | Out-Null
+          Import-Certificate test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe' | Sort-Object FullName | Select-Object -Last 1
+          & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint test.appx
+          if ($LASTEXITCODE) { throw 'Signing failed' }
+          Add-AppxPackage test.appx
+          $package = Get-AppxPackage -Name $env:NAME
+          $package | Format-List Name, Version, Publisher, SignatureKind, Status
+          Start-Process "shell:AppsFolder\$($package.PackageFamilyName)!MnemoStudy"
+          Start-Sleep 15
+          $windows = Get-Process 'Mnemo Study' | Where-Object MainWindowTitle
+          $windows | Format-Table Id, MainWindowTitle
+          if (-not $windows) { throw 'The app does not start' }
+          Get-Process 'Mnemo Study' | Stop-Process -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mnemo-Study-Store
+          path: app/release/Mnemo-Study-Store.appx
+          if-no-files-found: error
