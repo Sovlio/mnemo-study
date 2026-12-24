@@ -2,7 +2,7 @@
 
 **A Windows app that builds summaries, flashcards, exercises and a spaced repetition schedule from your own PDFs, slides, Word files and photos.**
 
-[**Download for Windows**](https://github.com/Svl550/mnemo-study/releases/latest/download/Mnemo-Study-Setup.exe) (7-day trial, no account, no card) · [Buy a licence, $29 once](https://svl.gumroad.com/l/mnemo-study) · [Website](https://svl550.github.io/mnemo-study/)
+[**Download for Windows**](https://github.com/Sovlio/mnemo-study/releases/latest/download/Mnemo-Study-Setup.exe) (7-day trial, no account, no card) · [Buy a licence, $29 once](https://svl.gumroad.com/l/mnemo-study) · [Website](https://sovlio.github.io/mnemo-study/)
 
 ![Mnémo home page](images/mnemo-1.png)
 
@@ -37,4 +37,4 @@
 
 ---
 
-The app's source code is not public: this repository is for downloads and [bug reports](https://github.com/Svl550/mnemo-study/issues). See [LICENCE.txt](LICENCE.txt). French medical students: see [Mnémo Révisions](https://svl550.github.io/mnemo/).
+The app's source code is not public: this repository is for downloads and [bug reports](https://github.com/Sovlio/mnemo-study/issues). See [LICENCE.txt](LICENCE.txt). French medical students: see [Mnémo Révisions](https://sovlio.github.io/mnemo/).
