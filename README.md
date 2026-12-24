@@ -1,8 +1,8 @@
 # Mnémo Study: turn your courses into flashcards, quizzes and a study plan
 
-**A Windows app that builds summaries, flashcards, exercises and a spaced repetition schedule from your own PDFs, slides, Word files and photos.**
+**An app, in your browser or on Windows, that builds summaries, flashcards, exercises and a spaced repetition schedule from your own PDFs, slides, Word files and photos.**
 
-[**Download for Windows**](https://github.com/Sovlio/mnemo-study/releases/latest/download/Mnemo-Study-Setup.exe) (7-day trial, no account, no card) · [Buy a licence, $29 once](https://svl.gumroad.com/l/mnemo-study) · [Website](https://sovlio.github.io/mnemo-study/)
+[**Try it in your browser**](https://sovlio.github.io/mnemo-study/try/), nothing to install · [Download for Windows](https://github.com/Sovlio/mnemo-study/releases/latest/download/Mnemo-Study-Setup.exe) (7-day trial, no account, no card) · [Buy a licence, $29 once](https://svl.gumroad.com/l/mnemo-study) · [Website](https://sovlio.github.io/mnemo-study/)
 
 ![Mnémo home page](images/mnemo-1.png)
 
@@ -25,15 +25,15 @@
 
 **How much does it cost?** After the 7-day trial, a $29 licence, paid once, unlocks version 1 with no time limit. Without a licence you can still read your courses, review your cards and export your data.
 
-**How does the AI work?** With your own free OpenRouter, Google or Groq key. Those services set their limits and may change them. You can also use Ollama on your computer, or write your cards by hand.
+**How does the AI work?** One button connects OpenRouter's free AI: you need a free account, but there is no key to copy. OpenRouter limits free requests per day. You can also use your own keys, Ollama with the Windows version, or write your cards by hand.
 
-**Where do my courses go?** They stay on your computer. When you use online AI, the course text is sent to the service you chose.
+**Where do my courses go?** They stay on your device. In the browser, export a backup from time to time. When you use online AI, the course text is sent to the service you chose.
 
 **Can the AI be wrong?** Yes, even with the double check. Keep your course as the reference.
 
-**Why does Windows show a warning?** The app is not signed. Click “More info”, then “Run anyway”. You can compare the file with `SHA256.txt`.
+**Why does Windows show a warning?** The Windows version is not signed. The browser version shows no warning. Otherwise, click “More info”, then “Run anyway”. You can compare the file with `SHA256.txt`.
 
-**Mac, iPhone, Android?** Not for now.
+**Mac, iPhone, Android?** Yes, in the browser.
 
 ---
 
