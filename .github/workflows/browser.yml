@@ -1,0 +1,37 @@
+name: Browser version
+
+on:
+  push:
+    branches: [main]
+    paths: ["installer/mnemo-app.zip", ".github/workflows/browser.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Files
+        run: |
+          unzip -q installer/mnemo-app.zip -d /tmp/app
+          rm -rf try
+          cp -r /tmp/app/dist try
+          cp /tmp/app/THIRD-PARTY-LICENCES.txt try/
+          mkdir /tmp/ocr && cd /tmp/ocr && npm install --no-audit --no-fund @tesseract.js-data/eng@1.0.0
+          gunzip -c node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz > "$GITHUB_WORKSPACE/try/ocr/eng.traineddata"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add try
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Browser version"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
