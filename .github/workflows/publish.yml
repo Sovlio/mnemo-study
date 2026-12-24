@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   publish:
@@ -33,6 +34,9 @@ jobs:
           Start-Sleep 12
           $page = (Invoke-RestMethod http://127.0.0.1:9377/json) | Where-Object type -eq page
           if ($page.title -notlike "Mn*mo") { throw "The app does not start" }
+          $env:WS = $page.webSocketDebuggerUrl
+          node -e "const w=new WebSocket(process.env.WS);w.onopen=()=>w.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression:'typeof window.mnemo.aiConnect'}}));w.onmessage=e=>{const v=JSON.parse(e.data).result.result.value;console.log('aiConnect',v);process.exit(v==='function'?0:1)}"
+          if ($LASTEXITCODE) { throw "aiConnect" }
           Stop-Process -Id $p.Id
       - name: Publish the release
         env:
@@ -41,3 +45,17 @@ jobs:
           version="v$(node -p "require('./app/package.json').version")"
           cd app/release && sha256sum Mnemo-Study-Setup.exe > SHA256.txt && cd ../..
           gh release create "$version" app/release/Mnemo-Study-Setup.exe app/release/SHA256.txt --title "Mnémo Study $version" --notes-file installer/NOTES.md
+      - name: Publish the browser version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config core.autocrlf false
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf try && cp -r app/dist try
+          cp app/public/ocr/eng.traineddata try/ocr/
+          cp app/THIRD-PARTY-LICENCES.txt try/
+          git add try
+          git diff --cached --quiet || git commit -m "Browser version"
+          git pull --rebase origin main && git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
